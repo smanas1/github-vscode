@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      GitHub to VS Code Web Converter - Edit Any Repository Instantly Online
+    </title>
+    <meta
+      name="description"
+      content="Convert any GitHub repository URL to VS Code web editor instantly. Edit GitHub repositories online with full VS Code features in your browser. Free tool for developers."
+    />
+    <meta
+      name="keywords"
+      content="GitHub to VS Code, vscode.dev, GitHub editor, online code editor, VS Code web, GitHub repository editor, code editor online, vscode online"
+    />
+    <meta name="author" content="SM Anas" />
+    <meta name="robots" content="index, follow" />
+    <meta name="language" content="English" />
+    <meta name="revisit-after" content="7 days" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="" />
+    <meta
+      property="og:title"
+      content="GitHub to VS Code Web Converter - Edit Repositories Online"
+    />
+    <meta
+      property="og:description"
+      content="Convert any GitHub repository URL to VS Code web editor instantly. Edit code online with full VS Code features in your browser."
+    />
+    <meta property="og:image" content="" />
+    <meta property="og:site_name" content="GitHub to VS Code Converter" />
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="" />
+    <meta
+      property="twitter:title"
+      content="GitHub to VS Code Web Converter - Edit Repositories Online"
+    />
+    <meta
+      property="twitter:description"
+      content="Convert any GitHub repository URL to VS Code web editor instantly. Edit code online with full VS Code features."
+    />
+    <meta property="twitter:image" content="" />
+    <meta property="twitter:creator" content="@SMAnasOfficial" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="" />
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAzMiAzMiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iOCIgZmlsbD0iIzY2N2VlYSIvPgo8cGF0aCBkPSJNOCAxMmg0djhoLTR2LTh6bTYgMGg0djhoLTR2LTh6bTYgMGg0djhoLTR2LTh6IiBmaWxsPSJ3aGl0ZSIvPgo8L3N2Zz4K"
+    />
+
+    <!-- Preconnect to external domains -->
+    <link rel="preconnect" href="https://vscode.dev" />
+    <link rel="preconnect" href="https://github.com" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "GitHub to VS Code Web Converter",
+        "description": "Convert any GitHub repository URL to VS Code web editor instantly. Edit GitHub repositories online with full VS Code features in your browser.",
+        "url": "",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web Browser",
+        "author": {
+          "@type": "Person",
+          "name": "SM Anas"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Convert GitHub URLs to VS Code web editor",
+          "Support for branch and commit URLs",
+          "One-click repository editing",
+          "Copy converted URLs",
+          "Mobile responsive design"
+        ]
+      }
+    </script>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+          Roboto, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+        line-height: 1.6;
+      }
+
+      .container {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(20px);
+        border-radius: 24px;
+        padding: 48px;
+        box-shadow: 0 32px 64px rgba(0, 0, 0, 0.15);
+        max-width: 700px;
+        width: 100%;
+        text-align: center;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      header {
+        margin-bottom: 40px;
+      }
+
+      h1 {
+        font-size: 2.5rem;
+        font-weight: 800;
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 16px;
+      }
+
+      .subtitle {
+        color: #6b7280;
+        font-size: 1.125rem;
+        margin-bottom: 40px;
+        line-height: 1.6;
+      }
+
+      .input-container {
+        position: relative;
+        margin-bottom: 32px;
+      }
+
+      input[type="url"] {
+        width: 100%;
+        padding: 20px 24px;
+        font-size: 1rem;
+        border: 2px solid #e5e7eb;
+        border-radius: 16px;
+        outline: none;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        background: rgba(255, 255, 255, 0.8);
+      }
+
+      input[type="url"]:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+        transform: translateY(-2px);
+      }
+
+      input[type="url"]::placeholder {
+        color: #9ca3af;
+      }
+
+      .convert-btn {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        border: none;
+        padding: 18px 36px;
+        font-size: 1.125rem;
+        font-weight: 600;
+        border-radius: 16px;
+        cursor: pointer;
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        width: 100%;
+        margin-bottom: 24px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .convert-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 20px 40px rgba(102, 126, 234, 0.4);
+      }
+
+      .convert-btn:active {
+        transform: translateY(-1px);
+      }
+
+      .convert-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+      }
+
+      .result {
+        margin-top: 32px;
+        padding: 24px;
+        background: rgba(34, 197, 94, 0.1);
+        border: 2px solid rgba(34, 197, 94, 0.2);
+        border-radius: 16px;
+        opacity: 0;
+        transform: translateY(20px);
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .result.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .result-url {
+        background: rgba(255, 255, 255, 0.9);
+        padding: 16px;
+        border-radius: 12px;
+        font-family: "Monaco", "Menlo", monospace;
+        font-size: 0.875rem;
+        word-break: break-all;
+        margin: 16px 0;
+        border: 1px solid rgba(34, 197, 94, 0.3);
+        text-align: left;
+      }
+
+      .action-buttons {
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .open-btn {
+        background: #22c55e;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .open-btn:hover {
+        background: #16a34a;
+        transform: translateY(-2px);
+      }
+
+      .copy-btn {
+        background: #3b82f6;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-weight: 600;
+        transition: all 0.3s ease;
+      }
+
+      .copy-btn:hover {
+        background: #2563eb;
+        transform: translateY(-2px);
+      }
+
+      .copy-btn.copied {
+        background: #22c55e;
+      }
+
+      .error {
+        color: #dc2626;
+        background: rgba(220, 38, 38, 0.1);
+        border: 2px solid rgba(220, 38, 38, 0.2);
+        padding: 16px;
+        border-radius: 12px;
+        margin-top: 16px;
+        font-weight: 500;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 24px;
+        margin: 40px 0;
+      }
+
+      .feature {
+        padding: 20px;
+        background: rgba(255, 255, 255, 0.6);
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .feature-icon {
+        font-size: 2rem;
+        margin-bottom: 12px;
+      }
+
+      .feature h3 {
+        color: #374151;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+
+      .feature p {
+        color: #6b7280;
+        font-size: 0.875rem;
+        line-height: 1.5;
+      }
+
+      .examples {
+        margin-top: 32px;
+        padding: 24px;
+        background: rgba(0, 0, 0, 0.05);
+        border-radius: 16px;
+        text-align: left;
+      }
+
+      .examples h3 {
+        color: #374151;
+        margin-bottom: 12px;
+        font-weight: 600;
+      }
+
+      .examples code {
+        background: rgba(0, 0, 0, 0.1);
+        padding: 4px 8px;
+        border-radius: 6px;
+        font-size: 0.875rem;
+        color: #4b5563;
+        word-break: break-all;
+      }
+
+      .how-it-works {
+        margin-top: 40px;
+        text-align: left;
+      }
+
+      .how-it-works h2 {
+        color: #374151;
+        margin-bottom: 20px;
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .steps {
+        display: grid;
+        gap: 16px;
+      }
+
+      .step {
+        display: flex;
+        align-items: start;
+        gap: 12px;
+      }
+
+      .step-number {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.875rem;
+        font-weight: 600;
+        flex-shrink: 0;
+      }
+
+      footer {
+        margin-top: 48px;
+        padding-top: 32px;
+        border-top: 1px solid rgba(0, 0, 0, 0.1);
+        color: #6b7280;
+        font-size: 0.875rem;
+      }
+
+      .credit {
+        font-weight: 600;
+        color: #374151;
+      }
+
+      @media (max-width: 768px) {
+        .container {
+          padding: 32px 24px;
+        }
+
+        h1 {
+          font-size: 2rem;
+        }
+
+        .features {
+          grid-template-columns: 1fr;
+        }
+
+        .action-buttons {
+          flex-direction: column;
+        }
+      }
+
+      /* SEO Enhancement: Skip to content link for accessibility */
+      .skip-link {
+        position: absolute;
+        top: -40px;
+        left: 6px;
+        background: #667eea;
+        color: white;
+        padding: 8px;
+        text-decoration: none;
+        border-radius: 4px;
+        z-index: 1000;
+      }
+
+      .skip-link:focus {
+        top: 6px;
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#main" class="skip-link">Skip to content</a>
+
+    <main id="main" class="container">
+      <header>
+        <h1>🚀 GitHub to VS Code Web Converter</h1>
+        <p class="subtitle">
+          Convert any GitHub repository URL to VS Code web editor instantly.
+          Edit code online with full VS Code features in your browser -
+          completely free!
+        </p>
+      </header>
+
+      <section aria-label="URL Converter Tool">
+        <div class="input-container">
+          <input
+            type="url"
+            id="githubUrl"
+            placeholder="https://github.com/username/repository"
+            autocomplete="off"
+            aria-label="Enter GitHub repository URL"
+            aria-describedby="url-help"
+          />
+        </div>
+
+        <button
+          class="convert-btn"
+          onclick="convertUrl()"
+          aria-describedby="convert-help"
+        >
+          Convert to VS Code Web Editor
+        </button>
+
+        <div id="result" class="result" role="region" aria-live="polite">
+          <h3 style="color: #22c55e; margin-bottom: 12px">
+            ✅ Conversion Successful!
+          </h3>
+          <div
+            class="result-url"
+            id="resultUrl"
+            aria-label="Converted VS Code URL"
+          ></div>
+          <div class="action-buttons">
+            <button
+              class="open-btn"
+              onclick="openInVSCode()"
+              aria-label="Open repository in VS Code web editor"
+            >
+              🎯 Open in VS Code Web
+            </button>
+            <button
+              class="copy-btn"
+              id="copyBtn"
+              onclick="copyToClipboard()"
+              aria-label="Copy converted URL to clipboard"
+            >
+              📋 Copy URL
+            </button>
+          </div>
+        </div>
+
+        <div id="error" class="error" style="display: none" role="alert"></div>
+      </section>
+
+      <section class="features" aria-label="Features">
+        <article class="feature">
+          <div class="feature-icon">⚡</div>
+          <h3>Lightning Fast Conversion</h3>
+          <p>
+            Instantly convert any GitHub URL to VS Code web editor format with
+            smart branch and commit detection
+          </p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">🌐</div>
+          <h3>Browser Based Editing</h3>
+          <p>
+            No installation needed - edit code directly in your browser with
+            full VS Code IntelliSense and extensions
+          </p>
+        </article>
+        <article class="feature">
+          <div class="feature-icon">🔗</div>
+          <h3>Universal Compatibility</h3>
+          <p>
+            Works with any GitHub repository URL format - public repos, private
+            repos, branches, and specific commits
+          </p>
+        </article>
+      </section>
+
+      <section class="how-it-works">
+        <h2>🔧 How It Works</h2>
+        <div class="steps">
+          <div class="step">
+            <div class="step-number">1</div>
+            <p>
+              <strong>Paste GitHub URL:</strong> Copy any GitHub repository URL
+              and paste it into the input field above
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-number">2</div>
+            <p>
+              <strong>Smart Conversion:</strong> Our tool automatically converts
+              the URL to VS Code web editor format
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-number">3</div>
+            <p>
+              <strong>Start Editing:</strong> Click to open the repository in VS
+              Code web editor with full IDE features
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="examples">
+        <h3>📝 Supported GitHub URL Formats:</h3>
+        <p>
+          • Standard Repository:
+          <code>https://github.com/microsoft/vscode</code>
+        </p>
+        <p>
+          • Branch URL: <code>https://github.com/facebook/react/tree/main</code>
+        </p>
+        <p>
+          • Specific Commit:
+          <code>https://github.com/torvalds/linux/commit/abc123</code>
+        </p>
+        <p>
+          • Without Protocol: <code>github.com/nodejs/node</code> (auto-adds
+          https://)
+        </p>
+        <p>
+          • File Path:
+          <code>https://github.com/user/repo/blob/main/src/app.js</code>
+        </p>
+      </section>
+
+      <footer>
+        <p>
+          Made with ❤️ by <span class="credit">SM Anas</span> • Free GitHub to
+          VS Code Web Converter Tool
+        </p>
+        <p style="margin-top: 8px; font-size: 0.75rem">
+          Helping developers edit GitHub repositories online since 2025
+        </p>
+      </footer>
+    </main>
+
+    <script>
+      let convertedUrl = "";
+
+      function convertUrl() {
+        const input = document.getElementById("githubUrl");
+        const result = document.getElementById("result");
+        const error = document.getElementById("error");
+        const resultUrl = document.getElementById("resultUrl");
+
+        // Clear previous results
+        result.classList.remove("show");
+        error.style.display = "none";
+
+        let url = input.value.trim();
+
+        if (!url) {
+          showError("Please enter a GitHub repository URL to convert");
+          return;
+        }
+
+        // Add https:// if missing
+        if (!url.startsWith("http://") && !url.startsWith("https://")) {
+          url = "https://" + url;
+        }
+
+        // Validate GitHub URL
+        const githubRegex = /^https:\/\/(www\.)?github\.com\/[^\/]+\/[^\/]+/;
+
+        if (!githubRegex.test(url)) {
+          showError(
+            "Please enter a valid GitHub repository URL (e.g., https://github.com/username/repository)"
+          );
+          return;
+        }
+
+        try {
+          // Convert GitHub URL to VS Code web URL
+          // Replace github.com with vscode.dev/github.com
+          convertedUrl = url.replace(
+            "https://github.com/",
+            "https://vscode.dev/github.com/"
+          );
+
+          // Handle www.github.com case
+          convertedUrl = convertedUrl.replace(
+            "https://vscode.dev/www.github.com/",
+            "https://vscode.dev/github.com/"
+          );
+
+          resultUrl.textContent = convertedUrl;
+          result.classList.add("show");
+
+          // Success feedback animation
+          const btn = document.querySelector(".convert-btn");
+          const originalText = btn.textContent;
+          btn.style.background = "linear-gradient(135deg, #22c55e, #16a34a)";
+          btn.textContent = "✅ Conversion Successful!";
+
+          setTimeout(() => {
+            btn.style.background = "linear-gradient(135deg, #667eea, #764ba2)";
+            btn.textContent = originalText;
+          }, 2000);
+
+          // Track conversion for analytics (if needed)
+          if (typeof gtag !== "undefined") {
+            gtag("event", "conversion", {
+              event_category: "GitHub to VS Code",
+              event_label: "URL Converted",
+            });
+          }
+        } catch (e) {
+          showError(
+            "Error converting URL. Please check the format and try again."
+          );
+        }
+      }
+
+      function showError(message) {
+        const error = document.getElementById("error");
+        error.textContent = message;
+        error.style.display = "block";
+        error.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function openInVSCode() {
+        if (convertedUrl) {
+          window.open(convertedUrl, "_blank", "noopener,noreferrer");
+
+          // Track clicks for analytics
+          if (typeof gtag !== "undefined") {
+            gtag("event", "click", {
+              event_category: "VS Code",
+              event_label: "Open in VS Code Web",
+            });
+          }
+        }
+      }
+
+      function copyToClipboard() {
+        if (convertedUrl) {
+          navigator.clipboard
+            .writeText(convertedUrl)
+            .then(() => {
+              const copyBtn = document.getElementById("copyBtn");
+              const originalText = copyBtn.textContent;
+              copyBtn.textContent = "✅ Copied!";
+              copyBtn.classList.add("copied");
+
+              setTimeout(() => {
+                copyBtn.textContent = originalText;
+                copyBtn.classList.remove("copied");
+              }, 2000);
+            })
+            .catch(() => {
+              // Fallback for older browsers
+              const textArea = document.createElement("textarea");
+              textArea.value = convertedUrl;
+              document.body.appendChild(textArea);
+              textArea.select();
+              document.execCommand("copy");
+              document.body.removeChild(textArea);
+
+              const copyBtn = document.getElementById("copyBtn");
+              const originalText = copyBtn.textContent;
+              copyBtn.textContent = "✅ Copied!";
+              copyBtn.classList.add("copied");
+
+              setTimeout(() => {
+                copyBtn.textContent = originalText;
+                copyBtn.classList.remove("copied");
+              }, 2000);
+            });
+        }
+      }
+
+      // Event Listeners
+      document
+        .getElementById("githubUrl")
+        .addEventListener("keypress", function (e) {
+          if (e.key === "Enter") {
+            convertUrl();
+          }
+        });
+
+      // Auto-focus input on page load
+      window.addEventListener("load", () => {
+        document.getElementById("githubUrl").focus();
+      });
+
+      // Clear error when user starts typing
+      document.getElementById("githubUrl").addEventListener("input", () => {
+        const error = document.getElementById("error");
+        if (error.style.display !== "none") {
+          error.style.display = "none";
+        }
+      });
+
+      // Service Worker registration for PWA capabilities (optional)
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("/sw.js").catch(function () {
+            // Service worker registration failed, but app still works
+          });
+        });
+      }
+    </script>
+  </body>
+</html>
